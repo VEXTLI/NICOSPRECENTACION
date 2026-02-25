@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Forzamos al navegador a tratar la página como si tuviera un ancho de laptop -->
+    <meta name="viewport" content="width=1280">
     <title>Propuesta Vextli x Nicos - Edición Premium</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
@@ -13,24 +14,25 @@
         
         :root {
             --bg-dark: #0f172a;
-            --bg-body: #1e293b;
+            --bg-body: #0f172a; /* Fondo oscuro igual al slide para evitar bordes claros */
             --accent: #00A896;
         }
 
-        body {
+        html, body {
+            width: 1280px; /* Ancho fijo para obligar la vista horizontal */
+            margin: 0 auto;
             background-color: var(--bg-body);
-            margin: 0;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 20px 0;
-            gap: 40px;
-            /* Suavizado de scroll para móviles */
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
+            padding: 40px 0;
+            gap: 60px;
         }
 
-        /* CONTENEDOR DE LA DIAPOSITIVA CON RESPONSIVE LOCK */
         .slide-container {
             width: 1280px;
             height: 720px;
@@ -42,20 +44,9 @@
             display: flex;
             flex-direction: column;
             padding: 60px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            border: 1px solid #334155;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+            border: 1px solid #1e293b;
             flex-shrink: 0;
-            transform-origin: top center;
-        }
-
-        /* MEDIA QUERY PARA FORZAR VISTA HORIZONTAL EN MÓVILES */
-        @media (max-width: 1280px) {
-            body { padding: 10px 0; gap: 20px; }
-            .slide-container {
-                /* Escala la diapositiva para que quepa en el ancho de cualquier pantalla móvil */
-                transform: scale(calc(100vw / 1300)); 
-                margin-bottom: calc(-720px + (720px * (100vw / 1300))); 
-            }
         }
 
         /* Degradado de fondo decorativo */
@@ -136,7 +127,7 @@
             font-weight: 800; font-size: 20px; margin-bottom: 15px; color: white;
         }
 
-        /* CONTENEDOR PNGs */
+        /* CONTENEDOR PNGs AJUSTADO */
         .model-container {
             flex-grow: 1;
             display: flex;
@@ -149,7 +140,7 @@
             max-width: 100%;
             max-height: 300px;
             object-fit: contain;
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.6));
         }
     </style>
 </head>
@@ -192,7 +183,7 @@
         </div>
     </div>
 
-    <!-- SLIDE 3: COLOR -->
+    <!-- SLIDE 3: PALETA DE COLORES -->
     <div class="slide-container">
         <div class="content">
             <h2 class="slide-title">02. Paleta de <span class="teal">Colores</span></h2>
@@ -233,7 +224,7 @@
         </div>
     </div>
 
-    <!-- SLIDE 4: FLUJO -->
+    <!-- SLIDE 4: EXPERIENCIA -->
     <div class="slide-container">
         <div class="content">
             <h2 class="slide-title">03. Experiencia <span class="teal">Nicos</span></h2>
@@ -262,7 +253,7 @@
         </div>
     </div>
 
-    <!-- SLIDE 5: COMPATIBILIDAD -->
+    <!-- SLIDE 5: TRANSPARENCIA -->
     <div class="slide-container">
         <div class="content">
             <h2 class="slide-title">04. Transparencia <span class="teal">Técnica</span></h2>
